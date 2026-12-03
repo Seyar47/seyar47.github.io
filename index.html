@@ -8,9 +8,9 @@
 <style>
 :root{color-scheme:light dark;--bg:#f9fafb;--ink:#152130;--muted:#4c5d6e;--accent:#1c5286;--rule:#cdd7e1;--panel:#edf3f8;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#121b26;--ink:#e8eef6;--muted:#b2c1d1;--accent:#a0caff;--rule:#3c5065;--panel:#1b2a3a}}
-*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans)}a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}:focus-visible{outline:2px solid var(--accent);outline-offset:5px} [hidden]{display:none!important}
+*{box-sizing:border-box}html{scroll-padding-top:5.5rem}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans)}a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}:focus-visible{outline:2px solid var(--accent);outline-offset:5px} [hidden]{display:none!important}
 .wrap{width:min(100% - 3rem,58rem);margin-inline:auto}.skip{position:absolute;left:1rem;top:.5rem;transform:translateY(-200%);background:var(--bg);padding:.5rem}.skip:focus{transform:none}
-header{border-bottom:1px solid var(--rule)}.mast{display:flex;align-items:center;justify-content:space-between;gap:.8rem 2rem;min-height:4.4rem;flex-wrap:wrap;padding-block:.75rem}
+header{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--rule)}.mast{display:flex;align-items:center;justify-content:space-between;gap:.8rem 2rem;min-height:4.4rem;flex-wrap:wrap;padding-block:.75rem}
 .wordmark{font:700 1.15rem/1.2 var(--serif);color:var(--ink);text-decoration:none}.nav{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;list-style:none;padding:0;margin:0}.nav a{font-size:.91rem;color:var(--muted);text-decoration:none}.nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11rem);gap:2rem;align-items:center;padding-block:clamp(3rem,9vw,6.2rem) clamp(2.5rem,6vw,4.7rem);border-bottom:1px solid var(--rule)}
 .kicker{margin:0 0 .8rem;font-size:.875rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font:normal clamp(2.8rem,7vw,5rem)/1.02 var(--serif);letter-spacing:-.045em;margin-bottom:.75rem}.lead{max-width:38rem;font-size:1.075rem;margin:0 0 1.1rem;color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-weight:650}.motif{color:var(--accent);opacity:.77;width:100%;height:auto}
@@ -18,20 +18,47 @@ header{border-bottom:1px solid var(--rule)}.mast{display:flex;align-items:center
 .pdf-action{display:inline-block;border:1px solid var(--rule);border-radius:.35rem;background:var(--panel);padding:.45rem .8rem;font-weight:650}.courses{margin:.1rem 0 0;padding-left:1.15rem;color:var(--muted)}.courses li+li{margin-top:.4rem}.footer{padding-block:1.35rem 2.25rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1.25rem;font-size:.875rem}
 @media(max-width:40rem){.wrap{width:calc(100% - 2rem)}.hero{grid-template-columns:1fr;padding-top:3rem;gap:0}.motif{display:none}.section{grid-template-columns:1fr;gap:.9rem;padding-block:1.65rem}.nav{gap:.3rem .9rem}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* URL fragments create shareable views and keep Back/Forward useful. */
+.nav{gap:.2rem .35rem}
+.nav a{display:block;padding:.46rem .68rem;border:1px solid transparent;border-radius:.35rem}
+.nav a[aria-current="page"]{background:var(--panel);border-color:var(--rule);color:var(--accent);font-weight:650}
+.page{padding-block:clamp(2.45rem,6vw,4.25rem);min-height:22rem;border-bottom:1px solid var(--rule)}
+.page-title{font-size:clamp(2.65rem,6vw,4rem);margin-bottom:1.75rem}
+.page .entries,.course-block{max-width:44rem}
+.entries h2{font-size:1.1rem;line-height:1.4;margin:0 0 .28rem}
+.course-block{border-top:1px solid var(--rule);margin-top:1.75rem;padding-top:1.4rem}
+.course-block h2{font:normal 1.45rem/1.25 var(--serif);margin-bottom:.65rem}
+.page .detail{color:var(--muted)}
+@supports selector(main:has(.panel:target)){
+  main > .panel{display:none}
+  main > .panel:target,main > #education:has(#coursework:target){display:block}
+  main:not(:has(.panel:target,#coursework:target)) > #top,main > #top:target{display:grid}
+}
+@media(max-width:40rem){
+  html{scroll-padding-top:8rem}
+  .mast{gap:.45rem}
+  .nav{gap:.1rem}
+  .nav a{padding:.44rem .48rem}
+  .page{min-height:19rem}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#top">Skip to content</a>
 <header>
   <div class="wrap mast">
     <a class="wordmark" href="#top">Ahmad Mahmodi</a>
     <nav aria-label="Portfolio sections"><ul class="nav">
-      <li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#coursework">Coursework</a></li><li><a href="#resume">Résumé</a></li>
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Résumé</a></li>
     </ul></nav>
   </div>
 </header>
 <main class="wrap" id="main">
-  <section class="hero" id="top" aria-labelledby="name">
+  <section class="hero panel" id="top" tabindex="-1" aria-labelledby="name">
     <div>
       <p class="kicker">Computer Science · UC Davis</p>
       <h1 id="name">Ahmad Mahmodi</h1>
@@ -47,39 +74,39 @@ header{border-bottom:1px solid var(--rule)}.mast{display:flex;align-items:center
       </g>
     </svg>
   </section>
-  <section class="section" id="education" aria-labelledby="education-title">
-    <h2 id="education-title">Education</h2>
+  <section class="panel page" id="education" tabindex="-1" aria-labelledby="education-title">
+    <h1 class="page-title" id="education-title">Education</h1>
     <div class="entries">
-      <article><h3>University of California, Davis</h3><p>Computer Science undergraduate · Transfer student</p></article>
-      <article><h3>Sacramento City College</h3><p>Completed undergraduate coursework before transferring to UC Davis.</p></article>
+      <article><h2>University of California, Davis</h2><p>Computer Science undergraduate · Transfer student</p></article>
+      <article><h2>Sacramento City College</h2><p>Completed undergraduate coursework before transferring to UC Davis.</p></article>
     </div>
+    <section class="course-block" id="coursework" aria-labelledby="coursework-title">
+      <h2 id="coursework-title">Coursework</h2>
+      <ul class="courses">
+        <li><strong>Algorithm Analysis:</strong> divide and conquer, dynamic programming, and correctness proofs.</li>
+        <li><strong>Computer Architecture:</strong> cache behavior, virtual memory, and address translation.</li>
+        <li><strong>Assembly Programming:</strong> x86 with MASM.</li>
+      </ul>
+    </section>
   </section>
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Selected projects</h2>
+  <section class="panel page" id="projects" tabindex="-1" aria-labelledby="projects-title">
+    <h1 class="page-title" id="projects-title">Selected projects</h1>
     <div class="entries">
       <!-- Add a project by copying an article and updating its title, description, and link. -->
       <article>
-        <h3>Custom Memory Allocator</h3><p class="meta">C · POSIX threads · Memory management</p>
+        <h2>Custom Memory Allocator</h2><p class="meta">C · POSIX threads · Memory management</p>
         <p>A thread-safe allocator that groups free blocks by size and merges adjacent free blocks using boundary tags. It includes guard bytes and tools for inspecting the heap and spotting leaks.</p>
         <a class="work-link" href="https://github.com/Seyar47/Custom-Memory-Allocator">View allocator source</a>
       </article>
       <article>
-        <h3>Stock Predictor</h3><p class="meta">Python · Threading</p>
+        <h2>Stock Predictor</h2><p class="meta">Python · Threading</p>
         <p>A Python project that runs prediction work in a background thread so the interface stays responsive.</p>
         <a class="work-link" href="https://github.com/Seyar47/StockPredictor">View Stock Predictor source</a>
       </article>
     </div>
   </section>
-  <section class="section" id="coursework" aria-labelledby="coursework-title">
-    <h2 id="coursework-title">Coursework</h2>
-    <ul class="courses">
-      <li><strong>Algorithm Analysis:</strong> divide and conquer, dynamic programming, and correctness proofs.</li>
-      <li><strong>Computer Architecture:</strong> cache behavior, virtual memory, and address translation.</li>
-      <li><strong>Assembly Programming:</strong> x86 with MASM.</li>
-    </ul>
-  </section>
-  <section class="section" id="resume" aria-labelledby="resume-title">
-    <h2 id="resume-title">Résumé</h2>
+  <section class="panel page" id="resume" tabindex="-1" aria-labelledby="resume-title">
+    <h1 class="page-title" id="resume-title">Résumé</h1>
     <div>
       <!-- After uploading resume.pdf, remove hidden from the link and delete the placeholder paragraph. -->
       <a class="pdf-action" href="./resume.pdf" id="resume-pdf" hidden>View résumé (PDF)</a>
@@ -88,5 +115,23 @@ header{border-bottom:1px solid var(--rule)}.mast{display:flex;align-items:center
   </section>
 </main>
 <footer class="wrap footer"><span>Ahmad Mahmodi</span><a href="https://github.com/Seyar47">Seyar47 on GitHub</a></footer>
+<script>
+(() => {
+  const pages = new Set(["#top", "#education", "#projects", "#resume"]);
+  const nav = document.querySelectorAll(".nav a");
+  const skip = document.querySelector(".skip");
+  function syncNavigation() {
+    const hash = window.location.hash;
+    const selected = hash === "#coursework" ? "#education" : pages.has(hash) ? hash : "#top";
+    for (const link of nav) {
+      if (link.hash === selected) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    skip.setAttribute("href", selected);
+  }
+  syncNavigation();
+  window.addEventListener("hashchange", syncNavigation);
+})();
+</script>
 </body>
 </html>
